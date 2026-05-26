@@ -1,0 +1,139 @@
+{
+  "course_id": "regression",
+  "version": "1.0.0",
+  "runtime_entrypoint": "rag/tools/openclaw_course_tools.py",
+  "tools": [
+    {
+      "name": "regression_calculator",
+      "status": "active",
+      "family": "core_regression",
+      "source": "courses/regression/tools/regression_tools.py",
+      "purpose": "Compute simple linear regression coefficients and decomposition metrics (SSE, SSR, SST, R2).",
+      "when_to_use": "Quick slope/intercept and fit quality checks.",
+      "when_not_to_use": "Inference-heavy tasks requiring p-values and confidence intervals.",
+      "input_schema": "courses/regression/tools/contracts/regression_calculator.input.schema.json",
+      "output_schema": "courses/regression/tools/contracts/regression_calculator.output.schema.json"
+    },
+    {
+      "name": "anova_helper",
+      "status": "active",
+      "family": "core_anova",
+      "source": "courses/regression/tools/regression_tools.py",
+      "purpose": "Compute one-way ANOVA sums of squares, mean squares and F statistic from groups.",
+      "when_to_use": "Manual ANOVA table solving from exercise data.",
+      "when_not_to_use": "When full p-value workflow/post-hoc is required.",
+      "input_schema": "courses/regression/tools/contracts/anova_helper.input.schema.json",
+      "output_schema": "courses/regression/tools/contracts/anova_helper.output.schema.json"
+    },
+    {
+      "name": "hypothesis_test_helper",
+      "status": "active",
+      "family": "core_inference",
+      "source": "courses/regression/tools/regression_tools.py",
+      "purpose": "Compute one-sample t statistic and structured interpretation scaffold.",
+      "when_to_use": "Basic t-test walkthrough questions.",
+      "when_not_to_use": "Multiple regression inference or ANOVA comparison questions.",
+      "input_schema": "courses/regression/tools/contracts/hypothesis_test_helper.input.schema.json",
+      "output_schema": "courses/regression/tools/contracts/hypothesis_test_helper.output.schema.json"
+    },
+    {
+      "name": "simple_linear_regression",
+      "status": "active",
+      "family": "lrep",
+      "source": "courses/regression/tools/lrep_stats_tools.py",
+      "purpose": "Full simple linear regression with ANOVA F-test, t-tests, confidence intervals and prediction intervals.",
+      "when_to_use": "Complete single-predictor regression analysis and teaching explanation.",
+      "when_not_to_use": "Questions with multiple predictors.",
+      "input_schema": "courses/regression/tools/contracts/simple_linear_regression.input.schema.json",
+      "output_schema": "courses/regression/tools/contracts/simple_linear_regression.output.schema.json"
+    },
+    {
+      "name": "multiple_linear_regression",
+      "status": "active",
+      "family": "lrep",
+      "source": "courses/regression/tools/lrep_stats_tools.py",
+      "purpose": "Fit multiple linear regression and provide model-level and coefficient-level inference.",
+      "when_to_use": "Tasks with 2+ predictors, adjusted R2, coefficient significance.",
+      "when_not_to_use": "Single-predictor tasks where simpler output is preferred.",
+      "input_schema": "courses/regression/tools/contracts/multiple_linear_regression.input.schema.json",
+      "output_schema": "courses/regression/tools/contracts/multiple_linear_regression.output.schema.json"
+    },
+    {
+      "name": "correlation_test",
+      "status": "active",
+      "family": "lrep",
+      "source": "courses/regression/tools/lrep_stats_tools.py",
+      "purpose": "Test whether Pearson correlation differs from zero.",
+      "when_to_use": "Correlation significance and direction questions.",
+      "when_not_to_use": "Causal or regression-coefficient interpretation questions.",
+      "input_schema": "courses/regression/tools/contracts/correlation_test.input.schema.json",
+      "output_schema": "courses/regression/tools/contracts/correlation_test.output.schema.json"
+    },
+    {
+      "name": "one_way_anova",
+      "status": "active",
+      "family": "lrep",
+      "source": "courses/regression/tools/lrep_stats_tools.py",
+      "purpose": "Run one-way ANOVA with p-value and decision statement.",
+      "when_to_use": "Comparing 3+ group means with inferential conclusion.",
+      "when_not_to_use": "Blocked designs or two-way designs.",
+      "input_schema": "courses/regression/tools/contracts/one_way_anova.input.schema.json",
+      "output_schema": "courses/regression/tools/contracts/one_way_anova.output.schema.json"
+    },
+    {
+      "name": "regression_assumption_checks",
+      "status": "active",
+      "family": "lrep",
+      "source": "courses/regression/tools/lrep_stats_tools.py",
+      "purpose": "Run regression diagnostics: normality, residual behavior, VIF and heteroscedasticity checks.",
+      "when_to_use": "After fitting a regression model when validating assumptions.",
+      "when_not_to_use": "When only quick coefficient computation is needed.",
+      "input_schema": "courses/regression/tools/contracts/regression_assumption_checks.input.schema.json",
+      "output_schema": "courses/regression/tools/contracts/regression_assumption_checks.output.schema.json"
+    },
+    {
+      "name": "lsd_posthoc",
+      "status": "active",
+      "family": "lrep",
+      "source": "courses/regression/tools/lrep_stats_tools.py",
+      "purpose": "Run LSD post-hoc pairwise comparisons after one-way ANOVA.",
+      "when_to_use": "After significant one-way ANOVA to locate differing groups.",
+      "when_not_to_use": "Before ANOVA or when design assumptions are not met.",
+      "input_schema": "courses/regression/tools/contracts/lsd_posthoc.input.schema.json",
+      "output_schema": "courses/regression/tools/contracts/lsd_posthoc.output.schema.json"
+    },
+    {
+      "name": "randomized_block_anova",
+      "status": "active",
+      "family": "lrep",
+      "source": "courses/regression/tools/lrep_stats_tools.py",
+      "purpose": "Analyze randomized complete block design with treatment and block effects.",
+      "when_to_use": "When data is arranged as blocks x treatments matrix.",
+      "when_not_to_use": "When design is not blocked or has missing cells.",
+      "input_schema": "courses/regression/tools/contracts/randomized_block_anova.input.schema.json",
+      "output_schema": "courses/regression/tools/contracts/randomized_block_anova.output.schema.json"
+    },
+    {
+      "name": "two_way_anova_fixed",
+      "status": "active",
+      "family": "lrep",
+      "source": "courses/regression/tools/lrep_stats_tools.py",
+      "purpose": "Run balanced two-way fixed-effect ANOVA including interaction test.",
+      "when_to_use": "When factors A and B each have 2+ levels and balanced replications.",
+      "when_not_to_use": "When design is unbalanced or has missing factor cells.",
+      "input_schema": "courses/regression/tools/contracts/two_way_anova_fixed.input.schema.json",
+      "output_schema": "courses/regression/tools/contracts/two_way_anova_fixed.output.schema.json"
+    },
+    {
+      "name": "build_hypothesis_testing_planner_wit",
+      "status": "active",
+      "family": "generated",
+      "source": "courses/regression/tools/generated/build_hypothesis_testing_planner_wit.py",
+      "purpose": "Produce a step-by-step hypothesis-testing plan from a question and local context.",
+      "when_to_use": "When the student asks for a structured hypothesis-testing workflow before calculations.",
+      "when_not_to_use": "When numeric inference should be computed directly by dedicated statistical tools.",
+      "input_schema": "courses/regression/tools/generated/schemas/build_hypothesis_testing_planner_wit.schema.json",
+      "output_schema": "courses/regression/tools/contracts/build_hypothesis_testing_planner_wit.output.schema.json"
+    }
+  ]
+}

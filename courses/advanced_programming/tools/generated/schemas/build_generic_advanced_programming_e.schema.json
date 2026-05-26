@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.advanced_programming.build_generic_advanced_programming_e_tool",
+  "title": "build_generic_advanced_programming_e_tool input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "question",
+    "context"
+  ],
+  "properties": {
+    "question": {
+      "type": "string",
+      "description": "Input question or task"
+    },
+    "context": {
+      "type": "string",
+      "description": "Relevant local context"
+    }
+  }
+}

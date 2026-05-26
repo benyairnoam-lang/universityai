@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.randomized_block_anova.output",
+  "title": "randomized_block_anova output",
+  "type": "object",
+  "required": ["test", "anova_table", "treatment_decision", "block_decision"],
+  "properties": {
+    "test": {"type": "string"},
+    "anova_table": {"type": "array"},
+    "treatment_decision": {"type": "string"},
+    "block_decision": {"type": "string"}
+  },
+  "additionalProperties": true
+}

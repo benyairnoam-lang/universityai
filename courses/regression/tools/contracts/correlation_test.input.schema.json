@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.correlation_test.input",
+  "title": "correlation_test input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["x", "y"],
+  "properties": {
+    "x": {"type": "array", "items": {"type": "number"}, "minItems": 3},
+    "y": {"type": "array", "items": {"type": "number"}, "minItems": 3},
+    "alpha": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.rag.ingest_course_pdf",
+  "title": "ingest_course_pdf input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["course_id", "doc_type", "file_path"],
+  "properties": {
+    "course_id": {
+      "type": "string",
+      "enum": [
+        "operating_systems",
+        "computational_models",
+        "advanced_programming",
+        "regression"
+      ]
+    },
+    "doc_type": {
+      "type": "string",
+      "enum": ["lecture", "practice"]
+    },
+    "file_path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_label": {
+      "type": "string",
+      "maxLength": 256
+    },
+    "force_reingest": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

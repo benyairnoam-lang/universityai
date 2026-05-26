@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.multiple_linear_regression.output",
+  "title": "multiple_linear_regression output",
+  "type": "object",
+  "required": ["model", "equation", "coefficients", "anova_table", "decision"],
+  "properties": {
+    "model": {"type": "string"},
+    "equation": {"type": "string"},
+    "coefficients": {"type": "array"},
+    "anova_table": {"type": "array"},
+    "decision": {"type": "object"}
+  },
+  "additionalProperties": true
+}

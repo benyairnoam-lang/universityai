@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.regression_assumption_checks.output",
+  "title": "regression_assumption_checks output",
+  "type": "object",
+  "required": ["diagnostics", "normality", "heteroscedasticity"],
+  "properties": {
+    "diagnostics": {"type": "string"},
+    "normality": {"type": "object"},
+    "heteroscedasticity": {"type": "object"}
+  },
+  "additionalProperties": true
+}

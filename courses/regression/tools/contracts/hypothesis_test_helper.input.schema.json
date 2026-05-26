@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.hypothesis_test_helper.input",
+  "title": "hypothesis_test_helper input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["sample_mean", "mu0", "sample_std", "n"],
+  "properties": {
+    "sample_mean": {"type": "number"},
+    "mu0": {"type": "number"},
+    "sample_std": {"type": "number", "exclusiveMinimum": 0},
+    "n": {"type": "integer", "minimum": 2}
+  }
+}

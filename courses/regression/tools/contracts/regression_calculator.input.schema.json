@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.regression_calculator.input",
+  "title": "regression_calculator input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["x", "y"],
+  "properties": {
+    "x": {"type": "array", "items": {"type": "number"}, "minItems": 2},
+    "y": {"type": "array", "items": {"type": "number"}, "minItems": 2}
+  }
+}

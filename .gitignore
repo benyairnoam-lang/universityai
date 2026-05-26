@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Build/test artifacts
+*.log
+.coverage
+htmlcov/
+
+# Local environment
+.env
+.env.*
+
+# IDE
+.vscode/
+.idea/
+
+# Data/runtime state
+rag/data/
+ops/logs/

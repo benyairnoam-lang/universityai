@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.hypothesis_test_helper.output",
+  "title": "hypothesis_test_helper output",
+  "type": "object",
+  "required": ["given", "formula", "t_stat", "conclusion"],
+  "properties": {
+    "given": {"type": "object"},
+    "formula": {"type": "string"},
+    "t_stat": {"type": "number"},
+    "conclusion": {"type": "string"}
+  },
+  "additionalProperties": true
+}

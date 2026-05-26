@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.anova_helper.output",
+  "title": "anova_helper output",
+  "type": "object",
+  "required": ["SS_between", "SS_within", "df_between", "df_within", "MS_between", "MS_within", "F"],
+  "properties": {
+    "SS_between": {"type": "number"},
+    "SS_within": {"type": "number"},
+    "df_between": {"type": "integer"},
+    "df_within": {"type": "integer"},
+    "MS_between": {"type": "number"},
+    "MS_within": {"type": "number"},
+    "F": {"type": "number"}
+  },
+  "additionalProperties": true
+}

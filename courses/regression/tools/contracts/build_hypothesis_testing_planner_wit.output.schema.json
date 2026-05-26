@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.build_hypothesis_testing_planner_wit.output",
+  "title": "build_hypothesis_testing_planner_wit output",
+  "type": "object",
+  "required": ["result", "steps"],
+  "properties": {
+    "result": {"type": "string"},
+    "steps": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.one_way_anova.input",
+  "title": "one_way_anova input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["groups"],
+  "properties": {
+    "groups": {
+      "oneOf": [
+        {
+          "type": "object",
+          "minProperties": 2,
+          "additionalProperties": {"type": "array", "minItems": 2, "items": {"type": "number"}}
+        },
+        {
+          "type": "array",
+          "minItems": 2,
+          "items": {"type": "array", "minItems": 2, "items": {"type": "number"}}
+        }
+      ]
+    },
+    "alpha": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}
+  }
+}

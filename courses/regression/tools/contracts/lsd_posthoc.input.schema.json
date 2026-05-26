@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.lsd_posthoc.input",
+  "title": "lsd_posthoc input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["groups"],
+  "properties": {
+    "groups": {
+      "oneOf": [
+        {"type": "object", "minProperties": 2, "additionalProperties": {"type": "array", "items": {"type": "number"}, "minItems": 2}},
+        {"type": "array", "minItems": 2, "items": {"type": "array", "items": {"type": "number"}, "minItems": 2}}
+      ]
+    },
+    "alpha": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+    "ms_error": {"type": "number", "exclusiveMinimum": 0},
+    "df_error": {"type": "integer", "minimum": 1}
+  }
+}

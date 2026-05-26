@@ -1,0 +1,24 @@
+courses:
+  operating_systems:
+    hebrew_name: "מערכות הפעלה"
+    agent_name: "operating-systems-lecturer"
+    workspace: "courses/operating_systems"
+    collection: "operating_systems"
+
+  computational_models:
+    hebrew_name: "מודלים חישוביים"
+    agent_name: "computational-models-lecturer"
+    workspace: "courses/computational_models"
+    collection: "computational_models"
+
+  advanced_programming:
+    hebrew_name: "נושאים מתקדמים בתכנות"
+    agent_name: "advanced-programming-lecturer"
+    workspace: "courses/advanced_programming"
+    collection: "advanced_programming"
+
+  regression:
+    hebrew_name: "רגרסיה"
+    agent_name: "regression-lecturer"
+    workspace: "courses/regression"
+    collection: "regression"

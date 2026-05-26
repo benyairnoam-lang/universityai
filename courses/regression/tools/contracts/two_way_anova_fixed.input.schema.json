@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.two_way_anova_fixed.input",
+  "title": "two_way_anova_fixed input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["data"],
+  "properties": {
+    "data": {
+      "oneOf": [
+        {
+          "type": "object",
+          "minProperties": 2,
+          "additionalProperties": {
+            "type": "object",
+            "minProperties": 2,
+            "additionalProperties": {"type": "array", "minItems": 2, "items": {"type": "number"}}
+          }
+        },
+        {
+          "type": "array",
+          "minItems": 4,
+          "items": {
+            "type": "object",
+            "required": ["a", "b", "y"],
+            "properties": {
+              "a": {"type": ["string", "number"]},
+              "b": {"type": ["string", "number"]},
+              "y": {"type": "number"}
+            },
+            "additionalProperties": true
+          }
+        }
+      ]
+    },
+    "alpha": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1}
+  }
+}

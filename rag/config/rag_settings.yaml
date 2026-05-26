@@ -1,0 +1,30 @@
+rag:
+  provider: "chroma"
+  host: "localhost"
+  port: 8008
+  default_top_k: 5
+  max_top_k: 10
+
+ingestion:
+  include_folders:
+    - "docs"
+    - "notes"
+  exclude_extensions:
+    - ".png"
+    - ".jpg"
+    - ".jpeg"
+    - ".gif"
+    - ".mp4"
+    - ".zip"
+  chunk_size: 700
+  chunk_overlap: 120
+  min_chunk_size: 120
+
+retrieval:
+  score_threshold: 0.15
+  return_sources: true
+  return_metadata: true
+
+behavior:
+  fail_when_no_context: true
+  no_context_message_hebrew: "לא מצאתי מידע מתאים בחומרי הקורס הזמינים כרגע."

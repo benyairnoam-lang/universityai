@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.multiple_linear_regression.input",
+  "title": "multiple_linear_regression input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["X", "y"],
+  "properties": {
+    "X": {
+      "type": "array",
+      "minItems": 3,
+      "items": {"type": "array", "minItems": 1, "items": {"type": "number"}}
+    },
+    "y": {"type": "array", "items": {"type": "number"}, "minItems": 3},
+    "alpha": {"type": "number", "exclusiveMinimum": 0, "exclusiveMaximum": 1},
+    "xh": {
+      "oneOf": [
+        {"type": "array", "items": {"type": "number"}},
+        {"type": "array", "items": {"type": "array", "items": {"type": "number"}}}
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.correlation_test.output",
+  "title": "correlation_test output",
+  "type": "object",
+  "required": ["test", "r", "t_stat", "p_value", "decision"],
+  "properties": {
+    "test": {"type": "string"},
+    "r": {"type": "number"},
+    "t_stat": {"type": "number"},
+    "p_value": {"type": "number"},
+    "decision": {"type": "string"}
+  },
+  "additionalProperties": true
+}

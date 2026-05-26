@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.rag.delete_course_source",
+  "title": "delete_course_source input",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["course_id", "source_id"],
+  "properties": {
+    "course_id": {
+      "type": "string",
+      "enum": [
+        "operating_systems",
+        "computational_models",
+        "advanced_programming",
+        "regression"
+      ]
+    },
+    "source_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "confirm": {
+      "type": "boolean",
+      "const": true
+    }
+  }
+}

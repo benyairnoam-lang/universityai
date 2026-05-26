@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.rag.rag_response",
+  "title": "RAG response",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "course_id",
+    "question",
+    "chunks",
+    "sources",
+    "no_context",
+    "message"
+  ],
+  "properties": {
+    "course_id": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "doc_type": {
+      "type": "string",
+      "enum": ["lecture", "practice"]
+    },
+    "top_k": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "chunks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "chunk_id",
+          "chunk_text",
+          "chunk_summary",
+          "score",
+          "metadata"
+        ],
+        "properties": {
+          "chunk_id": {"type": "string"},
+          "chunk_text": {"type": "string"},
+          "chunk_summary": {"type": "string"},
+          "score": {"type": "number"},
+          "metadata": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "course_id",
+              "doc_type",
+              "source_file",
+              "page_number",
+              "ingested_at"
+            ],
+            "properties": {
+              "course_id": {"type": "string"},
+              "doc_type": {"type": "string", "enum": ["lecture", "practice"]},
+              "source_file": {"type": "string"},
+              "page_number": {"type": "integer", "minimum": 1},
+              "section": {"type": "string"},
+              "ingested_at": {"type": "string", "format": "date-time"}
+            }
+          }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_file", "page_number"],
+        "properties": {
+          "source_file": {"type": "string"},
+          "page_number": {"type": "integer", "minimum": 1}
+        }
+      }
+    },
+    "no_context": {
+      "type": "boolean"
+    },
+    "message": {
+      "type": "string"
+    }
+  }
+}

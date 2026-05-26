@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.one_way_anova.output",
+  "title": "one_way_anova output",
+  "type": "object",
+  "required": ["test", "anova_table", "decision"],
+  "properties": {
+    "test": {"type": "string"},
+    "anova_table": {"type": "array"},
+    "decision": {"type": "string"}
+  },
+  "additionalProperties": true
+}

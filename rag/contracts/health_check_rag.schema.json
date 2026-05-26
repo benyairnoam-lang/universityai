@@ -1,0 +1,8 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.rag.health_check_rag",
+  "title": "health_check_rag input",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {}
+}

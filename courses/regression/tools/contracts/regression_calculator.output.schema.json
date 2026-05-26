@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.regression_calculator.output",
+  "title": "regression_calculator output",
+  "type": "object",
+  "required": ["b0", "b1", "SSE", "SSR", "SST", "R2"],
+  "properties": {
+    "b0": {"type": "number"},
+    "b1": {"type": "number"},
+    "SSE": {"type": "number"},
+    "SSR": {"type": "number"},
+    "SST": {"type": "number"},
+    "R2": {"type": "number"}
+  },
+  "additionalProperties": true
+}

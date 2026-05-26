@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.simple_linear_regression.output",
+  "title": "simple_linear_regression output",
+  "type": "object",
+  "required": ["model", "coefficients", "equation", "anova_table", "decision"],
+  "properties": {
+    "model": {"type": "string"},
+    "coefficients": {"type": "object"},
+    "equation": {"type": "string"},
+    "anova_table": {"type": "array"},
+    "decision": {"type": "object"}
+  },
+  "additionalProperties": true
+}

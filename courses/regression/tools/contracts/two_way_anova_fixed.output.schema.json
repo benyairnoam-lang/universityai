@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.two_way_anova_fixed.output",
+  "title": "two_way_anova_fixed output",
+  "type": "object",
+  "required": ["test", "anova_table", "interaction_decision", "A_decision", "B_decision"],
+  "properties": {
+    "test": {"type": "string"},
+    "anova_table": {"type": "array"},
+    "interaction_decision": {"type": "string"},
+    "A_decision": {"type": "string"},
+    "B_decision": {"type": "string"}
+  },
+  "additionalProperties": true
+}

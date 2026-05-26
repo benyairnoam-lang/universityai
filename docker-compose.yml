@@ -1,0 +1,9 @@
+services:
+  chroma:
+    image: chromadb/chroma:latest
+    container_name: universityai-chroma
+    ports:
+      - "8008:8000"
+    volumes:
+      - ./rag/chroma_data:/chroma/chroma
+    restart: unless-stopped

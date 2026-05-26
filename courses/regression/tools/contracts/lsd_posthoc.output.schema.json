@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "universityai.regression.lsd_posthoc.output",
+  "title": "lsd_posthoc output",
+  "type": "object",
+  "required": ["method", "comparisons"],
+  "properties": {
+    "method": {"type": "string"},
+    "comparisons": {"type": "array"}
+  },
+  "additionalProperties": true
+}
